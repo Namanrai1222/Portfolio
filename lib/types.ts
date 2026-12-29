@@ -6,7 +6,6 @@ export interface Project {
   title: string;
   description: string;
   tags: string[];
-  category: 'ml' | 'web' | 'automation';
   github?: string;
   live?: string;
   preview?: string;

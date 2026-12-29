@@ -17,63 +17,34 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export const STATS = [
-  { value: '59,820', label: 'Articles in dataset' },
-  { value: '94.08%', label: 'Test set accuracy' },
+  { value: '10', label: 'Simulated trading years' },
+  { value: '40', label: 'Platformer levels' },
   { value: '4', label: 'Businesses managed' },
   { value: '60%', label: 'Less prospecting time' },
 ];
 
 export const PROJECTS: Project[] = [
   {
-    id: 'cipher-sentinel',
-    title: 'Cipher Sentinel',
-    description: 'An English news classifier that highlights the words behind each prediction. It reached 94.08% accuracy on 5,998 held-out articles.',
-    tags: ['Python', 'scikit-learn', 'Flask'],
-    category: 'ml',
-    github: 'https://github.com/Namanrai1222/Fake-news-detection-using-BERT',
-    live: 'https://fake-news-detection-using-nlp-seven.vercel.app/',
-    preview: '/cipher-sentinel.jpg',
+    id: 'market-survivor',
+    title: 'Market Survivor',
+    description: 'Trade fictional stocks through ten years of simulated market events. A seed lets players replay the same events, and the game tracks balances in paise to avoid rounding errors.',
+    tags: ['Next.js', 'TypeScript', 'Docker', 'Kubernetes'],
+    github: 'https://github.com/Namanrai1222/Market-Survivor',
   },
   {
     id: 'just-one-more',
     title: 'Just One More',
-    description: 'A browser platformer with 40 levels of shifting floors and hidden traps. Players can use a keyboard or touch controls to find the exit.',
-    tags: ['TypeScript', 'Browser game'],
-    category: 'web',
-    github: 'https://github.com/Namanrai1222/Try-one-more',
+    description: 'Navigate 40 levels of shifting floors and hidden traps with a keyboard or touch controls. Automated tests replay the same inputs to check that movement stays consistent.',
+    tags: ['Next.js', 'TypeScript'],
     live: 'https://try-one-more.vercel.app/',
     preview: '/just-one-more.jpg',
   },
   {
     id: 'repo-radar',
     title: 'RepoRadar',
-    description: 'Maps the files and dependencies in a public GitHub repository and generates a guide for developers joining the project.',
-    tags: ['Next.js', 'TypeScript', 'Supabase'],
-    category: 'web',
+    description: 'Maps dependencies and flags exposed credentials in public GitHub repositories. It generates onboarding guides from masked findings and uses row-level security to keep saved reports private.',
+    tags: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Redis'],
     github: 'https://github.com/Namanrai1222/Reporadar',
-  },
-  {
-    id: 'nexus-forum',
-    title: 'Nexus Forum',
-    description: 'A community forum with threaded discussions, live vote counts and notifications for new replies.',
-    tags: ['React', 'Express', 'PostgreSQL'],
-    category: 'web',
-    github: 'https://github.com/Namanrai1222/Nexus',
-  },
-  {
-    id: 'auto-saas-builder',
-    title: 'Auto SaaS Builder',
-    description: 'Schedules jobs, coordinates workers and automates deployments across separate client environments.',
-    tags: ['Node.js', 'Axios', 'GitHub Actions'],
-    category: 'automation',
-    github: 'https://github.com/Namanrai1222/auto-saas-builder',
-  },
-  {
-    id: 'indevaa-crm',
-    title: 'Indevaa Lead Pipeline',
-    description: 'Collects prospect details in Notion and triggers personalized outreach. The workflow cut manual prospecting time by 60%.',
-    tags: ['Apify', 'n8n', 'Notion'],
-    category: 'automation',
   },
 ];
 
@@ -161,13 +132,6 @@ export const SOCIAL = {
   email: 'mailto:namanrai1204@gmail.com',
   resume: '/resume.pdf',
 };
-
-export const FILTER_TABS = [
-  { label: 'All', value: 'all' },
-  { label: 'ML', value: 'ml' },
-  { label: 'Web', value: 'web' },
-  { label: 'Automation', value: 'automation' },
-] as const;
 
 // ─── Testimonials ─────────────────────────────────────────────────────────────
 export const TESTIMONIALS: Testimonial[] = [
