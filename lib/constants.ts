@@ -58,7 +58,7 @@ export const SKILLS = {
 export const EXPERIENCE: ExperienceItem[] = [
   {
     company: 'Alambrix',
-    role: 'Software Engineer',
+    role: 'Software Engineer Intern',
     period: 'Sep 2026 – Present',
     location: 'Internship, remote',
     bullets: [
@@ -68,22 +68,23 @@ export const EXPERIENCE: ExperienceItem[] = [
     ],
   },
   {
-    company: 'Indevaa Studio',
-    role: 'Social Media Marketing Manager',
-    period: 'Nov 2025 – Present',
-    location: 'Full-time, remote for a Dehradun-based agency',
-    bullets: [
-      'Plan Instagram and LinkedIn content for four businesses, from short video scripts to carousel layouts.',
-      'Manage client outreach, onboarding and proposals. Built an Apify and n8n workflow that cut manual prospecting time by 60%.',
-    ],
-  },
-  {
     company: 'HV Technologies',
     role: 'Software Development Intern',
     period: 'Aug 2026 – Sep 2026',
     location: 'Internship, remote',
     bullets: [
-      'Worked on DFHPL ERP, an internal system built with React, TypeScript and Supabase to manage inventory, production, purchasing and sales.',
+      'Worked on DFHPL ERP, built with React, TypeScript and Supabase for inventory and sales.',
+    ],
+  },
+  {
+    company: 'Indevaa Studio',
+    role: 'Founding Member & Web Developer',
+    period: 'Nov 2025 – Present',
+    location: 'Dehradun, India',
+    website: 'https://www.indevaastudios.com/',
+    bullets: [
+      'Built the studio website with Vite and routed enquiries by email using Cloudflare Workers and Resend.',
+      'Automated lead collection with Apify and n8n and built dashboards to track conversions by campaign.',
     ],
   },
 ];

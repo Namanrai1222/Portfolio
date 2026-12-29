@@ -17,7 +17,14 @@ export default function Experience() {
             <div>
               <h3 className="font-syne text-2xl font-bold md:text-3xl">{job.company}</h3>
               <p className="mt-1.5 text-lg text-accent">{job.role}</p>
-              <p className="mt-1 text-sm text-text2">{job.location}</p>
+              <div className="flex flex-wrap items-center gap-x-5 text-sm text-text2">
+                <p>{job.location}</p>
+                {job.website && (
+                  <a className="project-link" href={job.website} target="_blank" rel="noopener noreferrer">
+                    {new URL(job.website).hostname} <ArrowUpRight size={16} aria-hidden />
+                  </a>
+                )}
+              </div>
               {job.bullets.length > 0 && (
                 <ul className="mt-4 max-w-2xl list-disc pl-5 space-y-2 text-text2 marker:text-accent">
                   {job.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}

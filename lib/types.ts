@@ -41,5 +41,6 @@ export interface ExperienceItem {
   role: string;
   period: string;
   location: string;
+  website?: string;
   bullets: string[];
 }
