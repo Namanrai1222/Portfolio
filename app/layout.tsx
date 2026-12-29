@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
 import { Syne, DM_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
-import { LenisProvider } from '@/components/LenisProvider';
-import { CursorProvider } from '@/components/Cursor';
 
 const syne = Syne({
   subsets: ['latin'],
@@ -33,7 +31,7 @@ export const metadata: Metadata = {
   authors: [{ name: 'Naman Rai' }],
   openGraph: {
     title: 'Naman Rai — Data Scientist & Brand Strategist',
-    description: 'Building ML pipelines that detect fake news at 94% accuracy and brand systems that make people stop scrolling.',
+    description: 'Explore Naman Rai’s machine learning projects, web applications and brand strategy work at Indevaa Studio.',
     type: 'website',
   },
 };
@@ -45,12 +43,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${syne.variable} ${dmSans.variable} ${jetbrains.variable}`}>
-      <body className="bg-background text-text1 font-dm antialiased overflow-x-hidden">
-        <LenisProvider>
-          <CursorProvider>
-            {children}
-          </CursorProvider>
-        </LenisProvider>
+      <body>
+        {children}
       </body>
     </html>
   );

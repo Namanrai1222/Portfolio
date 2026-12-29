@@ -3,15 +3,13 @@ import React from 'react';
 // ─── Project ────────────────────────────────────────────────────────────────
 export interface Project {
   id: string;
-  num: string;
   title: string;
   description: string;
   tags: string[];
-  tech: string;
-  category: 'ml' | 'fullstack' | 'automation';
+  category: 'ml' | 'web' | 'automation';
   github?: string;
   live?: string;
-  status: 'completed' | 'upcoming';
+  preview?: string;
 }
 
 // ─── Skills ─────────────────────────────────────────────────────────────────
@@ -21,15 +19,6 @@ export interface Skill {
   name: string;
   level: number;
   group: SkillGroup;
-}
-
-// ─── Stats ──────────────────────────────────────────────────────────────────
-export interface StatItem {
-  value: string;
-  label: string;
-  prefix?: string;
-  suffix?: string;
-  numericValue: number;
 }
 
 // ─── Nav ────────────────────────────────────────────────────────────────────

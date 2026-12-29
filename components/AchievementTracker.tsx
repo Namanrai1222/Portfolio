@@ -2,13 +2,12 @@
 
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Trophy, Volume2, VolumeX, Sparkles } from 'lucide-react';
+import { Trophy, Volume2, VolumeX, X } from 'lucide-react';
 
 export interface Achievement {
   id: string;
   title: string;
   description: string;
-  icon: string;
 }
 
 export const ACHIEVEMENTS: Record<string, Achievement> = {
@@ -16,43 +15,36 @@ export const ACHIEVEMENTS: Record<string, Achievement> = {
     id: 'welcome',
     title: 'Hello World!',
     description: 'Entered Naman\'s interactive portfolio space.',
-    icon: '👋',
   },
   terminal_pro: {
     id: 'terminal_pro',
     title: 'Terminal Master',
     description: 'Discovered the hidden secrets of the shell.',
-    icon: '💻',
   },
   chatbot_friend: {
     id: 'chatbot_friend',
     title: 'Interrogator',
     description: 'Had a detailed chat with virtual Naman.',
-    icon: '🤖',
   },
   cv_downloaded: {
     id: 'cv_downloaded',
     title: 'Resume Hunter',
     description: 'Grabbed a copy of Naman\'s credentials.',
-    icon: '📄',
   },
   social_connect: {
     id: 'social_connect',
     title: 'Networker',
     description: 'Checked out Naman\'s digital coordinates.',
-    icon: '🔗',
   },
   easter_egg: {
     id: 'easter_egg',
     title: 'Easter Egg Finder',
     description: 'Unlocked the hidden terminal command.',
-    icon: '🥚',
   },
   theme_switched: {
     id: 'theme_switched',
     title: 'Dimensional Traveler',
     description: 'Switched visual dimensions (color themes).',
-    icon: '🔮',
   },
 };
 
@@ -68,7 +60,7 @@ interface AchievementContextType {
 const AchievementContext = createContext<AchievementContextType>({
   unlocked: [],
   unlock: () => {},
-  soundEnabled: true,
+  soundEnabled: false,
   setSoundEnabled: () => {},
   theme: 'emerald',
   changeTheme: () => {},
@@ -81,7 +73,7 @@ export const useAchievements = () => useContext(AchievementContext);
 
 export function AchievementProvider({ children }: { children: React.ReactNode }) {
   const [unlocked, setUnlocked] = useState<string[]>([]);
-  const [soundEnabled, setSoundEnabled] = useState(true);
+  const [soundEnabled, setSoundEnabled] = useState(false);
   const [theme, setTheme] = useState('emerald');
   const [activeAlert, setActiveAlert] = useState<Achievement | null>(null);
   
@@ -91,15 +83,16 @@ export function AchievementProvider({ children }: { children: React.ReactNode })
   // Load achievements from localStorage on mount
   useEffect(() => {
     const saved = localStorage.getItem('naman_achievements');
-    if (saved) {
-      try {
-        const list = JSON.parse(saved);
-        setUnlocked(list);
-        alerted.current = list; // mark loaded achievements as already alerted
-      } catch (e) {
-        console.error(e);
-      }
+    let list: string[] = [];
+    try {
+      const parsed = JSON.parse(saved || '[]');
+      if (Array.isArray(parsed)) list = parsed.filter(id => Object.hasOwn(ACHIEVEMENTS, id));
+    } catch {
+      // Ignore invalid saved progress.
     }
+    if (!list.includes('welcome')) list.push('welcome');
+    alerted.current = [...list];
+    setUnlocked(list);
   }, []);
 
   // Load theme from localStorage on mount
@@ -216,86 +209,51 @@ export function AchievementProvider({ children }: { children: React.ReactNode })
     <AchievementContext.Provider value={{ unlocked, unlock, soundEnabled, setSoundEnabled, theme, changeTheme }}>
       {children}
       
-      {/* HUD Panel: Sound & Themes */}
-      <div className="fixed bottom-6 left-6 z-[99] flex items-center gap-3">
-        {/* Sound Toggle */}
-        <button
-          onClick={() => setSoundEnabled(!soundEnabled)}
-          className="w-10 h-10 rounded-full border border-border/80 bg-background/90 backdrop-blur-md flex items-center justify-center text-text2 hover:text-accent hover:border-accent/40 transition-all duration-300 shadow-glow-sm"
-          title={soundEnabled ? 'Mute Interface Sounds' : 'Unmute Interface Sounds'}
-        >
-          {soundEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
-        </button>
-
-        {/* Theme Toggles */}
-        <div className="flex items-center gap-1.5 bg-background/90 border border-border/80 rounded-full p-1 backdrop-blur-md shadow-glow-sm">
+      <footer className="container-max py-5 flex flex-wrap items-center justify-between gap-x-6 text-sm text-text2">
+        <span>© 2026 Naman Rai</span>
+        <div className="flex items-center">
+          <span className="mr-3 inline-flex items-center gap-2" title="Achievements">
+            <Trophy size={16} aria-label="Achievements" />
+            {unlocked.length}/{Object.keys(ACHIEVEMENTS).length}
+          </span>
+          <button className="grid size-11 place-items-center hover:text-accent"
+            onClick={() => setSoundEnabled(!soundEnabled)} aria-pressed={soundEnabled}
+            aria-label="Interface sounds">
+            {soundEnabled ? <Volume2 size={18} /> : <VolumeX size={18} />}
+          </button>
           {[
-            { id: 'emerald', color: 'bg-emerald-400', name: 'Emerald' },
+            { id: 'emerald', color: 'bg-[#f39778]', name: 'Coral' },
             { id: 'sunset', color: 'bg-orange-500', name: 'Sunset' },
             { id: 'vaporwave', color: 'bg-pink-500', name: 'Vaporwave' },
-          ].map((t) => (
-            <button
-              key={t.id}
-              onClick={() => changeTheme(t.id)}
-              className={`w-6 h-6 rounded-full flex items-center justify-center border transition-all duration-200 hover:scale-110 ${
-                theme === t.id ? 'border-text1 scale-105' : 'border-transparent'
-              }`}
-              title={`${t.name} Mode`}
-            >
-              <span className={`w-3.5 h-3.5 rounded-full ${t.color}`} />
+          ].map(option => (
+            <button key={option.id} onClick={() => changeTheme(option.id)}
+              aria-pressed={theme === option.id} aria-label={option.name + ' theme'}
+              className="grid size-11 place-items-center">
+              <span className={`size-4 rounded-full ${option.color} ${theme === option.id ? 'outline outline-1 outline-offset-4' : ''}`} />
             </button>
           ))}
         </div>
-
-        {/* Achievement Counters */}
-        {unlocked.length > 0 && (
-          <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border/80 bg-background/90 backdrop-blur-md font-mono text-[10px] text-accent font-semibold shadow-glow-sm">
-            <Trophy size={11} className="text-accent animate-pulse" />
-            <span>{unlocked.length}/{Object.keys(ACHIEVEMENTS).length} ACHIEVED</span>
-          </div>
-        )}
-      </div>
-
-
-
-      {/* Achievement Notification Banner */}
+      </footer>
       <AnimatePresence>
         {activeAlert && (
           <motion.div
-            initial={{ opacity: 0, x: 50, y: 0 }}
-            animate={{ opacity: 1, x: 0, y: 0 }}
-            exit={{ opacity: 0, x: 50, scale: 0.95 }}
-            transition={{ type: 'spring', damping: 20, stiffness: 260 }}
-            className="fixed top-6 right-6 z-[9999] w-[320px] bg-surface/95 border border-accent/30 rounded-2xl p-4 shadow-[0_0_30px_rgba(110,231,183,0.15)] backdrop-blur-lg flex gap-4 items-center"
+            role="status"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed bottom-4 right-4 z-50 max-w-[calc(100vw-32px)] bg-surface border border-border rounded-xl p-3 flex gap-3 items-center"
           >
-            <div className="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-2xl relative flex-shrink-0">
-              <span className="relative z-10">{activeAlert.icon}</span>
-              <div className="absolute inset-0 bg-accent/5 rounded-xl blur-[3px] animate-pulse" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <span className="font-mono text-[9px] text-accent tracking-wider font-bold uppercase flex items-center gap-1">
-                <Sparkles size={9} /> Achievement Unlocked!
-              </span>
-              <h4 className="font-syne font-extrabold text-sm text-text1 truncate leading-tight mt-0.5">
-                {activeAlert.title}
-              </h4>
-              <p className="font-dm text-xs text-text2 truncate leading-normal mt-0.5">
-                {activeAlert.description}
-              </p>
-            </div>
-            <button
-              onClick={() => setActiveAlert(null)}
-              className="text-text3 hover:text-text2 font-mono text-xs p-1"
-            >
-              [x]
+            <Trophy size={18} className="text-accent" aria-hidden />
+            <span>{activeAlert.title}</span>
+            <button className="grid size-11 place-items-center" onClick={() => setActiveAlert(null)} aria-label="Dismiss achievement">
+              <X size={16} />
             </button>
-
             {/* Micro timer bar */}
             <motion.div
               className="absolute bottom-0 left-0 right-0 h-[3px] bg-accent rounded-b-2xl origin-left"
               initial={{ scaleX: 1 }}
               animate={{ scaleX: 0 }}
-              transition={{ duration: 4.5, ease: 'linear' }}
+              transition={{ duration: 2.5, ease: 'linear' }}
               onAnimationComplete={() => setActiveAlert(null)}
             />
           </motion.div>

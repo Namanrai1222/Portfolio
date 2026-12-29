@@ -1,7 +1,6 @@
 import type {
   Project,
   Skill,
-  StatItem,
   NavItem,
   Certification,
   ExperienceItem,
@@ -10,109 +9,71 @@ import type {
 
 // ─── Navigation ──────────────────────────────────────────────────────────────
 export const NAV_ITEMS: NavItem[] = [
-  { label: 'Work', href: '#work' },
+  { label: 'Projects', href: '#work' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Skills', href: '#skills' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ];
 
-// ─── Stats ───────────────────────────────────────────────────────────────────
-export const STATS: StatItem[] = [
-  { value: '40K+', label: 'Training samples', numericValue: 40, suffix: 'K+' },
-  { value: '0.94', label: 'F1-Score', numericValue: 0.94 },
-  { value: '5+', label: 'Brands managed', numericValue: 5, suffix: '+' },
-  { value: '3+', label: 'Full-stack apps', numericValue: 3, suffix: '+' },
+export const STATS = [
+  { value: '59,820', label: 'Articles in dataset' },
+  { value: '94.08%', label: 'Test set accuracy' },
+  { value: '4', label: 'Businesses managed' },
+  { value: '60%', label: 'Less prospecting time' },
 ];
 
-// ─── Projects (completed) ────────────────────────────────────────────────────
 export const PROJECTS: Project[] = [
   {
-    id: 'fake-news-detector',
-    num: '01',
-    title: 'Fake News Detector',
-    description:
-      'End-to-end NLP classifier trained on 40K samples. TF-IDF + Logistic Regression hitting 0.94 F1. Flask REST API with 6 endpoints, a JavaScript frontend for real-time prediction, and a TinyLlama layer that explains its own decisions.',
-    tags: ['NLP', 'Machine Learning', 'Flask', 'LLM'],
-    tech: 'Python · Scikit-learn · TF-IDF · LIME · Ollama',
+    id: 'cipher-sentinel',
+    title: 'Cipher Sentinel',
+    description: 'An English news classifier that highlights the words behind each prediction. It reached 94.08% accuracy on 5,998 held-out articles.',
+    tags: ['Python', 'scikit-learn', 'Flask'],
     category: 'ml',
-    github: 'https://github.com/namanrai1222',
-    status: 'completed',
+    github: 'https://github.com/Namanrai1222/Fake-news-detection-using-BERT',
+    live: 'https://fake-news-detection-using-nlp-seven.vercel.app/',
+    preview: '/cipher-sentinel.jpg',
+  },
+  {
+    id: 'just-one-more',
+    title: 'Just One More',
+    description: 'A browser platformer with 40 levels of shifting floors and hidden traps. Players can use a keyboard or touch controls to find the exit.',
+    tags: ['TypeScript', 'Browser game'],
+    category: 'web',
+    github: 'https://github.com/Namanrai1222/Try-one-more',
+    live: 'https://try-one-more.vercel.app/',
+    preview: '/just-one-more.jpg',
+  },
+  {
+    id: 'repo-radar',
+    title: 'RepoRadar',
+    description: 'Maps the files and dependencies in a public GitHub repository and generates a guide for developers joining the project.',
+    tags: ['Next.js', 'TypeScript', 'Supabase'],
+    category: 'web',
+    github: 'https://github.com/Namanrai1222/Reporadar',
   },
   {
     id: 'nexus-forum',
-    num: '02',
-    title: 'Nexus Forum Platform',
-    description:
-      'Reddit-inspired from scratch. Authentication, threaded comments, upvote system, user profiles, role-based admin panel for moderation. Zero frameworks — pure PHP routing.',
-    tags: ['Full Stack', 'PHP', 'Community'],
-    tech: 'PHP · JavaScript · HTML/CSS',
-    category: 'fullstack',
-    github: 'https://github.com/namanrai1222',
-    status: 'completed',
+    title: 'Nexus Forum',
+    description: 'A community forum with threaded discussions, live vote counts and notifications for new replies.',
+    tags: ['React', 'Express', 'PostgreSQL'],
+    category: 'web',
+    github: 'https://github.com/Namanrai1222/Nexus',
   },
   {
     id: 'auto-saas-builder',
-    num: '03',
     title: 'Auto SaaS Builder',
-    description:
-      'Four-layer architecture: orchestrator → scheduler → agents → services. Multi-tenant environment config, CI/CD via GitHub Actions, automated deployment pipeline.',
-    tags: ['Automation', 'Node.js', 'DevOps'],
-    tech: 'Node.js · Axios · GitHub Actions',
+    description: 'Schedules jobs, coordinates workers and automates deployments across separate client environments.',
+    tags: ['Node.js', 'Axios', 'GitHub Actions'],
     category: 'automation',
-    github: 'https://github.com/namanrai1222',
-    status: 'completed',
+    github: 'https://github.com/Namanrai1222/auto-saas-builder',
   },
   {
     id: 'indevaa-crm',
-    num: '04',
     title: 'Indevaa Lead Pipeline',
-    description:
-      'Apify-powered scraping system that reduced manual prospecting by 60%. Auto-enriches leads, pushes to Notion DB, and triggers personalized outreach sequences via n8n automation workflows.',
-    tags: ['Automation', 'Scraping', 'CRM'],
-    tech: 'Apify · n8n · Notion API · Node.js',
+    description: 'Collects prospect details in Notion and triggers personalized outreach. The workflow cut manual prospecting time by 60%.',
+    tags: ['Apify', 'n8n', 'Notion'],
     category: 'automation',
-    github: 'https://github.com/namanrai1222',
-    status: 'completed',
-  },
-];
-
-// ─── Upcoming / Suggested Projects ───────────────────────────────────────────
-export const UPCOMING_PROJECTS: UpcomingProject[] = [
-  {
-    id: 'brandiq',
-    title: 'BrandIQ',
-    description:
-      'AI-powered brand audit tool. Input a company name → get full competitive analysis, brand sentiment from Twitter/Reddit, visual identity breakdown, and a 30-day growth roadmap — generated by a multi-agent LangChain pipeline.',
-    tags: ['LangChain', 'Brand AI', 'NLP'],
-    eta: 'Q3 2026',
-    progress: 30,
-  },
-  {
-    id: 'sentinelml',
-    title: 'SentinelML',
-    description:
-      'Real-time misinformation monitoring dashboard. Ingests news RSS feeds, scores credibility using ensemble NLP models, and surfaces viral fake stories before they peak. Built for newsrooms and fact-checkers.',
-    tags: ['NLP', 'Real-time', 'Dashboard'],
-    eta: 'Q4 2026',
-    progress: 15,
-  },
-  {
-    id: 'vectorstore',
-    title: 'VectorVault',
-    description:
-      'Open-source semantic search engine for personal knowledge bases. Upload PDFs, notes, and docs — ask questions in natural language. Powered by FastAPI, pgvector, and a local embedding model.',
-    tags: ['Vector DB', 'FastAPI', 'RAG'],
-    eta: 'Q4 2026',
-    progress: 10,
-  },
-  {
-    id: 'contentpilot',
-    title: 'ContentPilot',
-    description:
-      'AI content calendar system for D2C brands. Generates 30 days of Instagram + LinkedIn posts, captions, and hooks from a brand brief. Trained on Indevaa\'s highest-performing content.',
-    tags: ['LLM', 'Brand', 'Automation'],
-    eta: 'Q2 2026',
-    progress: 55,
   },
 ];
 
@@ -152,16 +113,33 @@ export const TOOLS: ToolPill[] = [
 // ─── Experience ───────────────────────────────────────────────────────────────
 export const EXPERIENCE: ExperienceItem[] = [
   {
-    company: 'Indevaa Studio',
-    role: 'Social Media & Client Manager',
-    period: 'Dec 2025 – Present',
-    location: 'Prayagraj',
+    company: 'Alambrix',
+    role: 'Software Engineer',
+    period: 'Sep 2026 – Present',
+    location: 'Internship, remote',
     bullets: [
-      '5+ D2C brands managed across Instagram and LinkedIn',
-      'Built Apify lead pipelines — 60% reduction in manual prospecting',
-      '30-day content calendars and 6-month growth roadmaps delivered',
-      '10+ client contracts, proposals, service agreements written independently',
-      'Short-form content: Reels scripts, carousel copy, brand captions',
+      'Build React and TypeScript screens for inventory, purchasing and point-of-sale billing in Arthiq AI.',
+      'Prevented duplicate sales and preserved carts across refreshes and network failures. Tested checkout with Vitest.',
+      'Integrated REST APIs with TanStack Query and preserved purchase form entries during navigation.',
+    ],
+  },
+  {
+    company: 'Indevaa Studio',
+    role: 'Social Media Marketing Manager',
+    period: 'Nov 2025 – Present',
+    location: 'Full-time, remote for a Dehradun-based agency',
+    bullets: [
+      'Plan Instagram and LinkedIn content for four businesses, from short video scripts to carousel layouts.',
+      'Manage client outreach, onboarding and proposals. Built an Apify and n8n workflow that cut manual prospecting time by 60%.',
+    ],
+  },
+  {
+    company: 'HV Technologies',
+    role: 'Software Development Intern',
+    period: 'Aug 2026 – Sep 2026',
+    location: 'Internship, remote',
+    bullets: [
+      'Worked on the customer-facing storefront and backend services for a full-stack e-commerce website.',
     ],
   },
 ];
@@ -184,14 +162,10 @@ export const SOCIAL = {
   resume: '/resume.pdf',
 };
 
-// ─── Role Tags (hero orbit) ───────────────────────────────────────────────────
-export const ROLE_TAGS = ['Data Scientist', 'Brand Strategist', 'NLP Builder'];
-
-// ─── Filter Categories ────────────────────────────────────────────────────────
 export const FILTER_TABS = [
   { label: 'All', value: 'all' },
   { label: 'ML', value: 'ml' },
-  { label: 'Full Stack', value: 'fullstack' },
+  { label: 'Web', value: 'web' },
   { label: 'Automation', value: 'automation' },
 ] as const;
 
@@ -199,21 +173,21 @@ export const FILTER_TABS = [
 export const TESTIMONIALS: Testimonial[] = [
   {
     id: 't1',
-    name: 'Client · D2C Skincare Brand',
+    name: 'Client, D2C Skincare Brand',
     role: 'Founder',
     text: 'Naman mapped our entire content strategy in a week. The growth roadmap he built actually made sense — not just generic advice.',
     avatar: 'S',
   },
   {
     id: 't2',
-    name: 'Client · Fashion Startup',
+    name: 'Client, Fashion Startup',
     role: 'Marketing Lead',
     text: 'The lead pipeline he automated saved us 15 hours a week. I didn\'t know that was even possible without a full dev team.',
     avatar: 'R',
   },
   {
     id: 't3',
-    name: 'Peer · NIET Hackathon',
+    name: 'Peer, NIET Hackathon',
     role: 'Team Lead',
     text: 'His NLP pipeline was the most production-ready student project I\'ve seen. The LIME explainability layer was a genuinely clever touch.',
     avatar: 'A',
@@ -221,15 +195,6 @@ export const TESTIMONIALS: Testimonial[] = [
 ];
 
 // ─── Type declarations for new entities ──────────────────────────────────────
-export interface UpcomingProject {
-  id: string;
-  title: string;
-  description: string;
-  tags: string[];
-  eta: string;
-  progress: number;
-}
-
 export interface Testimonial {
   id: string;
   name: string;
