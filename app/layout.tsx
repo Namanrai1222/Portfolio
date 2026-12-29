@@ -23,17 +23,15 @@ const jetbrains = JetBrains_Mono({
   display: 'swap',
 });
 
+const title = 'Naman Rai — Full-Stack & Applied AI Engineer';
+const description = 'Explore Naman Rai’s retail and ERP software, browser games and RepoRadar, an AI tool that helps developers understand unfamiliar codebases.';
+
 export const metadata: Metadata = {
-  title: 'Naman Rai — Data Scientist & Brand Strategist',
-  description:
-    'B.Tech Data Science student at NIET, Greater Noida and core team member of Indevaa Studio. Building ML pipelines and brand systems.',
-  keywords: ['Naman Rai', 'Data Science', 'NLP', 'Machine Learning', 'Indevaa Studio', 'Portfolio'],
+  title,
+  description,
+  keywords: ['Naman Rai', 'Full-stack development', 'Applied AI', 'TypeScript', 'Next.js', 'RepoRadar'],
   authors: [{ name: 'Naman Rai' }],
-  openGraph: {
-    title: 'Naman Rai — Data Scientist & Brand Strategist',
-    description: 'Explore Naman Rai’s machine learning projects, web applications and brand strategy work at Indevaa Studio.',
-    type: 'website',
-  },
+  openGraph: { title, description, type: 'website' },
 };
 
 export default function RootLayout({

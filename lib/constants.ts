@@ -1,10 +1,8 @@
 import type {
   Project,
-  Skill,
   NavItem,
   Certification,
   ExperienceItem,
-  ToolPill,
 } from './types';
 
 // ─── Navigation ──────────────────────────────────────────────────────────────
@@ -49,37 +47,12 @@ export const PROJECTS: Project[] = [
 ];
 
 // ─── Skills ──────────────────────────────────────────────────────────────────
-export const SKILLS: Skill[] = [
-  // Languages
-  { name: 'Python', level: 90, group: 'languages' },
-  { name: 'JavaScript', level: 75, group: 'languages' },
-  { name: 'SQL', level: 70, group: 'languages' },
-  { name: 'PHP', level: 60, group: 'languages' },
-  // ML & DS
-  { name: 'Scikit-learn', level: 85, group: 'ml' },
-  { name: 'Pandas / NumPy', level: 80, group: 'ml' },
-  { name: 'TF-IDF / LIME', level: 80, group: 'ml' },
-  // Web
-  { name: 'Flask', level: 75, group: 'web' },
-  { name: 'Node.js / Express', level: 70, group: 'web' },
-  { name: 'REST APIs', level: 80, group: 'web' },
-];
-
-// ─── Tools ───────────────────────────────────────────────────────────────────
-export const TOOLS: ToolPill[] = [
-  { name: 'Git' },
-  { name: 'GitHub' },
-  { name: 'Docker' },
-  { name: 'Apify' },
-  { name: 'n8n' },
-  { name: 'PostgreSQL' },
-  { name: 'Postman' },
-  { name: 'Jupyter' },
-  { name: 'Axios' },
-  { name: 'Notion API' },
-  { name: 'LangChain' },
-  { name: 'FastAPI' },
-];
+export const SKILLS = {
+  'Full stack': ['React', 'Next.js', 'Node.js', 'Flask', 'REST APIs', 'PostgreSQL', 'Supabase', 'Redis'],
+  'Applied AI': ['LLM integration', 'Ollama', 'scikit-learn', 'Natural language processing (NLP)'],
+  Languages: ['TypeScript', 'JavaScript', 'Python', 'SQL'],
+  'Testing & delivery': ['Vitest', 'Playwright', 'Git', 'GitHub Actions', 'Docker', 'Kubernetes'],
+};
 
 // ─── Experience ───────────────────────────────────────────────────────────────
 export const EXPERIENCE: ExperienceItem[] = [

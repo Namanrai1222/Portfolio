@@ -11,15 +11,6 @@ export interface Project {
   preview?: string;
 }
 
-// ─── Skills ─────────────────────────────────────────────────────────────────
-export type SkillGroup = 'languages' | 'ml' | 'web';
-
-export interface Skill {
-  name: string;
-  level: number;
-  group: SkillGroup;
-}
-
 // ─── Nav ────────────────────────────────────────────────────────────────────
 export interface NavItem {
   label: string;
@@ -51,9 +42,4 @@ export interface ExperienceItem {
   period: string;
   location: string;
   bullets: string[];
-}
-
-// ─── Tool Pill ───────────────────────────────────────────────────────────────
-export interface ToolPill {
-  name: string;
 }

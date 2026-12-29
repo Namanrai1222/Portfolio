@@ -7,13 +7,14 @@ export default function About() {
         <div>
           <h2>About me</h2>
           <p className="mt-6 text-lg text-text2">
-            I study computer science and data science at NIET in Greater Noida.
-            I’m a software engineering intern at Alambrix and manage social media for Indevaa Studio, a branding agency based in Dehradun.
+            I’m a third-year computer science student at NIET in Greater Noida, specializing in data science.
+            At Alambrix, I build checkout screens in React and TypeScript. If a connection drops,
+            the cart survives a refresh and a retry won’t record the same sale twice.
           </p>
           <p className="mt-4 text-lg text-text2">
-            I like working on both sides of a problem. When I build a classifier,
-            I want to know which words shaped its prediction. When I automate
-            research, I want to see how the team uses the time it saves.
+            I built RepoRadar to help developers explore unfamiliar GitHub repositories.
+            It maps dependencies and flags exposed credentials. A language model writes
+            an onboarding guide using only masked findings, so it never receives raw source code.
           </p>
           <p className="mt-6 font-medium">B.Tech in CSE (Data Science)</p>
           <p className="text-text2">NIET, AKTU, 2024–2028</p>

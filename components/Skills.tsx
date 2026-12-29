@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { Terminal, CornerDownLeft } from 'lucide-react';
-import { SKILLS, TOOLS } from '@/lib/constants';
+import { SKILLS } from '@/lib/constants';
 import { useAchievements } from './AchievementTracker';
 
 interface TerminalLine {
@@ -13,7 +13,7 @@ interface TerminalLine {
 export default function Skills() {
   const [commandInput, setCommandInput] = useState('');
   const [history, setHistory] = useState<TerminalLine[]>([
-    { text: 'Type "help" or choose a command below.', type: 'output' },
+    { text: 'Try "reporadar" to see how I use AI to explain a codebase.', type: 'output' },
   ]);
   const [commandCount, setCommandCount] = useState(0);
 
@@ -44,44 +44,36 @@ export default function Skills() {
     switch (cmd) {
       case 'help':
         responses = [
-          { text: 'AVAILABLE BASH UTILITIES:', type: 'success' },
-          { text: '  skills       - Render technical skill competencies with visual metrics', type: 'output' },
-          { text: '  tools        - Print complete development environment tools', type: 'output' },
-          { text: '  predict-news - Execute NLP Fake News Logistic Regression mock run', type: 'output' },
-          { text: '  easter-egg   - Query the central Indevaa node database', type: 'output' },
-          { text: '  clear        - Clear console output window buffers', type: 'output' },
-          { text: '  about        - View person coordinates summary', type: 'output' },
+          { text: 'Available commands', type: 'success' },
+          { text: '  skills       - List skills by category', type: 'output' },
+          { text: '  tools        - Show testing and deployment tools', type: 'output' },
+          { text: '  reporadar    - See how RepoRadar generates a guide', type: 'output' },
+          { text: '  easter-egg   - Discover Indevaa Studio', type: 'output' },
+          { text: '  clear        - Clear the terminal', type: 'output' },
+          { text: '  about        - Read my background', type: 'output' },
         ];
         break;
 
       case 'skills':
-        responses = [
-          { text: 'LOADING SKILLSET CONFIDENCE METRICS...', type: 'success' },
-          ...SKILLS.map((s) => {
-            const barLength = Math.round(s.level / 10);
-            const bar = '█'.repeat(barLength) + '░'.repeat(10 - barLength);
-            return {
-              text: `  ${s.name.padEnd(16)} [${bar}] ${s.level}%`,
-              type: 'output' as const,
-            };
-          }),
-        ];
+        responses = Object.entries(SKILLS).map(([group, skills]) => ({
+          text: `${group}: ${skills.join(', ')}`,
+          type: 'output',
+        }));
         break;
 
       case 'tools':
         responses = [
-          { text: 'Tools', type: 'success' },
-          { text: `  ${TOOLS.map((t) => t.name).join(', ')}`, type: 'output' },
+          { text: 'Testing & delivery', type: 'success' },
+          { text: SKILLS['Testing & delivery'].join(', '), type: 'output' },
         ];
         break;
 
-      case 'predict-news':
+      case 'reporadar':
         responses = [
-          { text: 'Example prediction (simulated)', type: 'output' },
-          { text: '  [info] Loaded vocabulary size: 40,000 text samples.', type: 'output' },
-          { text: '  [info] Processing TF-IDF feature vectors...', type: 'output' },
-          { text: '  [prediction] Confidence classification: SATIRE (0.94 probability)', type: 'success' },
-          { text: '  [explanation] Main weights: "rocket" (+12%), "alien" (+38%).', type: 'output' },
+          { text: 'How RepoRadar works', type: 'success' },
+          { text: '1. Map dependencies and check for exposed credentials in a public GitHub repository.', type: 'output' },
+          { text: '2. Mask sensitive findings before sending them to the language model.', type: 'output' },
+          { text: '3. Generate an onboarding guide and restrict access to the saved report with PostgreSQL row-level security.', type: 'output' },
         ];
         break;
 
@@ -101,11 +93,10 @@ export default function Skills() {
 
       case 'about':
         responses = [
-          { text: 'NAMAN RAI - SYSTEM INFO:', type: 'success' },
-          { text: '  - B.Tech CSE (Data Science) @ NIET (AKTU 2024-2028)', type: 'output' },
-          { text: '  - Social Media Marketing Manager @ Indevaa Studio, Dehradun', type: 'output' },
-          { text: '  - Software Engineer Intern @ Alambrix', type: 'output' },
-          { text: '  - Article classifier test accuracy: 94.08%', type: 'output' },
+          { text: 'Naman Rai, Full-Stack & Applied AI Engineer', type: 'success' },
+          { text: 'B.Tech CSE (Data Science) at NIET, 2024–2028', type: 'output' },
+          { text: 'Software Engineer Intern at Alambrix', type: 'output' },
+          { text: 'Founding Member & Web Developer at Indevaa Studio', type: 'output' },
         ];
         break;
 
@@ -130,7 +121,7 @@ export default function Skills() {
     }
   };
 
-  const quickPills = ['help', 'skills', 'tools', 'predict-news', 'easter-egg', 'clear'];
+  const quickPills = ['help', 'skills', 'tools', 'reporadar', 'about', 'easter-egg', 'clear'];
 
   return (
     <section id="skills" className="section">
@@ -138,10 +129,10 @@ export default function Skills() {
         <div>
           <h2>Technical skills</h2>
           <dl className="mt-8 space-y-5">
-            {Object.entries({ languages: 'Languages', ml: 'Machine learning', web: 'Web development' }).map(([group, label]) => (
-              <div key={group}>
+            {Object.entries(SKILLS).map(([label, skills]) => (
+              <div key={label}>
                 <dt className="font-medium">{label}</dt>
-                <dd className="text-text2">{SKILLS.filter(skill => skill.group === group).map(skill => skill.name).join(', ')}</dd>
+                <dd className="text-text2">{skills.join(', ')}</dd>
               </div>
             ))}
           </dl>
@@ -152,7 +143,7 @@ export default function Skills() {
               <Terminal size={18} className="text-accent" aria-hidden /> Interactive terminal
             </div>
             <div ref={scrollContainerRef} role="log" aria-label="Command output" tabIndex={0}
-              className="p-5 h-48 overflow-y-auto font-mono text-sm leading-relaxed space-y-2">
+              className="p-5 h-60 overflow-y-auto font-mono text-sm leading-relaxed space-y-2">
               {history.map((line, idx) => {
                 if (!line) return null;
                 let colorClass = 'text-text2';
@@ -161,7 +152,7 @@ export default function Skills() {
                 if (line.type === 'success') colorClass = 'text-accent font-semibold';
 
                 return (
-                  <div key={idx} className={`${colorClass} break-all whitespace-pre-wrap`}>
+                  <div key={idx} className={`${colorClass} break-words whitespace-pre-wrap`}>
                     {line.text}
                   </div>
                 );
@@ -171,6 +162,7 @@ export default function Skills() {
               <span className="text-accent" aria-hidden>$</span>
               <input
                 aria-label="Terminal command"
+                autoCapitalize="none"
                 value={commandInput}
                 onChange={(e) => setCommandInput(e.target.value)}
                 onKeyDown={handleKeyPress}

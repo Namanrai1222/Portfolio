@@ -37,10 +37,10 @@ export default function Hero() {
       <div className="container-max hero-layout">
         <div className="relative z-10">
           <h1 id="name" className="font-syne font-bold">Naman Rai</h1>
-          <p className="hero-role text-accent">Data Scientist &amp; Brand Strategist</p>
+          <p className="hero-role text-accent">Full-Stack &amp; Applied AI Engineer</p>
           <p className="mt-5 max-w-[29rem] text-text2 leading-relaxed md:text-lg">
-            I build tools that show which words influence a news classifier’s predictions.
-            At Indevaa Studio, I automate lead research and plan social campaigns.
+            I build checkout and inventory systems for retailers. I also created RepoRadar,
+            an AI tool that helps developers understand unfamiliar codebases.
           </p>
           <div className="mt-8 flex gap-3">
             <a className="action primary" href="#work">
