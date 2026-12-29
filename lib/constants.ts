@@ -139,7 +139,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     period: 'Aug 2026 – Sep 2026',
     location: 'Internship, remote',
     bullets: [
-      'Worked on the customer-facing storefront and backend services for a full-stack e-commerce website.',
+      'Worked on DFHPL ERP, an internal system built with React, TypeScript and Supabase to manage inventory, production, purchasing and sales.',
     ],
   },
 ];
